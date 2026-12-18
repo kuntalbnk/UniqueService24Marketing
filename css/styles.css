@@ -116,6 +116,7 @@ body {
 .us24-icon-box {
   width: 64px;
   height: 64px;
+  flex: 0 0 auto;
   border-radius: 1rem;
   display: flex;
   align-items: center;
@@ -123,6 +124,17 @@ body {
   font-size: 1.75rem;
   background: rgba(250, 169, 56, 0.12);
   color: var(--us24-orange-deep);
+}
+
+.us24-icon-box.us24-round-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  flex: 0 0 48px;
+  align-self: center;
+  border-radius: 1rem;
+  font-size: 1.25rem;
 }
 
 /* Section title */
