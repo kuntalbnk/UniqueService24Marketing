@@ -1,0 +1,3 @@
+_framework/** -text
+*.wasm binary
+*.dat binary
