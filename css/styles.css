@@ -182,8 +182,25 @@ body {
   color: var(--us24-orange) !important;
 }
 
+.us24-contact-link,
+.us24-contact-link:hover {
+  color: inherit;
+}
+
+.us24-book-mobile {
+  margin-left: auto;
+  margin-right: 0.5rem;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
 /* Mobile menu */
 @media (max-width: 991px) {
+  .us24-navbar .navbar-collapse:not(.show):not(.collapsing) {
+    display: none;
+  }
+
   .us24-navbar .navbar-collapse {
     background: rgba(31, 41, 55, 0.98);
     backdrop-filter: blur(10px);

@@ -20,14 +20,16 @@ function initMarketingSite() {
     }
 
     // Mobile nav link click - close menu
-    const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
-    const navbarToggler = document.querySelector('.navbar-toggler');
-    const navbarCollapse = document.querySelector('.navbar-collapse');
-
+    const navLinks = document.querySelectorAll('#mainNav a');
     navLinks.forEach(link => {
-        link.removeEventListener('click', closeMobileNav);
-        link.addEventListener('click', () => closeMobileNav(navbarToggler, navbarCollapse));
+        link.removeEventListener('click', closeMobileNavMenu);
+        link.addEventListener('click', closeMobileNavMenu);
     });
+
+    if (!window.us24MenuOutsideBound) {
+        document.addEventListener('click', closeMobileNavOnOutsideClick);
+        window.us24MenuOutsideBound = true;
+    }
 
     // Animated counters
     initCounters();
@@ -52,10 +54,26 @@ function handleNavbarScroll() {
     }
 }
 
-function closeMobileNav(toggler, collapse) {
-    if (window.innerWidth < 992 && collapse && collapse.classList.contains('show')) {
-        toggler?.click();
+function closeMobileNavMenu() {
+    if (window.innerWidth >= 992) return;
+    const collapse = document.getElementById('mainNav');
+    const toggler = document.querySelector('.navbar-toggler');
+    if (!collapse || !collapse.classList.contains('show')) return;
+
+    if (window.bootstrap && bootstrap.Collapse) {
+        bootstrap.Collapse.getOrCreateInstance(collapse, { toggle: false }).hide();
+    } else {
+        collapse.classList.remove('show');
     }
+
+    toggler?.classList.add('collapsed');
+    toggler?.setAttribute('aria-expanded', 'false');
+}
+
+function closeMobileNavOnOutsideClick(event) {
+    const navbar = document.querySelector('.us24-navbar');
+    if (!navbar || navbar.contains(event.target)) return;
+    closeMobileNavMenu();
 }
 
 function initCounters() {
